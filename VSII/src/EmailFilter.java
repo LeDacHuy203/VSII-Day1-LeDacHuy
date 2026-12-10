@@ -19,7 +19,7 @@ public class EmailFilter {
         for (String email : list) {
             int lastAt = email.lastIndexOf(EMAIL_AT);
             if (lastAt != -1) {
-                    String prefix = email.substring(0, lastAt).replace(EMAIL_AT, EMAIL_EMPTY);
+                    String prefix = email.substring(ZERO, lastAt).replace(EMAIL_AT, EMAIL_EMPTY);
                     newList.add(prefix + EMAIL_SUFFIX);
             }
         }
