@@ -1,10 +1,15 @@
 import java.util.ArrayList;
 
-public class Test1 {
+public class EmailFilter {
     /**
      * Lọc các chuỗi chứa ký tự '@' và chuẩn hóa theo quy tắc giữ phần trước '@' cuối cùng
      * (đã xóa các '@' thừa) rồi nối với "@...".
      */
+
+    public final static String EMAIL_SUFFIX = "@...";
+    public final static String EMAIL_AT = "@";
+    public final static String EMAIL_EMPTY = "";
+    public final static int ZERO = 0 ;
     public static ArrayList<String> normalizeEmails(ArrayList<String> list) {
         ArrayList<String> newList = new ArrayList<>();
         if (list == null) {
@@ -12,12 +17,10 @@ public class Test1 {
         }
 
         for (String email : list) {
-            if (email != null) {
-                int lastAt = email.lastIndexOf("@");
-                if (lastAt != -1) {
-                    String prefix = email.substring(0, lastAt).replace("@", "");
-                    newList.add(prefix + "@...");
-                }
+            int lastAt = email.lastIndexOf(EMAIL_AT);
+            if (lastAt != -1) {
+                    String prefix = email.substring(0, lastAt).replace(EMAIL_AT, EMAIL_EMPTY);
+                    newList.add(prefix + EMAIL_SUFFIX);
             }
         }
         return newList;
@@ -38,7 +41,7 @@ public class Test1 {
         ArrayList<String> newList = normalizeEmails(list);
 
 // danh sach moi khi duoc sua
-        System.out.println("Danh sach moi sau khi duoc sua: ");
+        System.out.println("Danh sách mới sau khi chuẩn hóa:");
         for (String email : newList) {
             System.out.println(email);
         }
